@@ -1,5 +1,20 @@
 class Solution {
     fun calculateScore(word: String, chars: String, limits: IntArray): Int {
+        val counts = word.fold(mapOf<Char, Int>()) { acc, c -> when {
+            !(c in chars) -> acc
+            c in acc -> acc + (c to acc[c]!!+1)
+            else -> acc + (c to 1)
+        }}
+
+        return counts.toList().sumOf { (c, count) ->
+            min(count, limits[chars.indexOf(c)])
+        }
+    }
+}
+
+/*
+class Solution {
+    fun calculateScore(word: String, chars: String, limits: IntArray): Int {
         val charLimits: Map<Char, Int> =
             chars
                 .toList()
@@ -26,3 +41,4 @@ class Solution {
         return loop(word.toList(), charLimits)
     }
 }
+ */
