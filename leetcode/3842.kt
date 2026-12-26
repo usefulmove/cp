@@ -1,4 +1,13 @@
 class Solution {
+    fun toggleLightBulbs(bulbs: List<Int>): List<Int> =
+        bulbs
+            .fold(listOf<Int>())
+                { acc, b ->  if (b in acc) acc - b else acc + b }
+            .sorted()
+}
+
+/*
+class Solution {
     fun toggleLightBulbs(bulbs: List<Int>, state: List<Int> = listOf()): List<Int> {
     val counts = mutableMapOf<Int, Int>()
         for (b in bulbs)
@@ -15,7 +24,6 @@ class Solution {
     }
 }
 
-/*
 class Solution {
     fun toggleLightBulbs(bulbs: List<Int>, state: List<Int> = listOf()): List<Int> {
         if (bulbs.isEmpty())
